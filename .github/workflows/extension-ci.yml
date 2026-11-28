@@ -1,0 +1,29 @@
+name: Browser extension CI
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  extension:
+    name: Extension manifest and JavaScript
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: "24"
+      - name: Verify installed extension entry points
+        run: node .github/tests/extension-manifest-check.mjs
+      - name: Parse the bundled JavaScript
+        run: find background popup content-scripts -type f -name '*.js' -print0 | xargs -0 -n1 node --check
