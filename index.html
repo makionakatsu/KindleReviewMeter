@@ -1040,7 +1040,7 @@
           
           <div class="form-group">
             <label for="targetReviews">目標レビュー数</label>
-            <input type="number" id="targetReviews" min="1" placeholder="目標値（数値）を設定すると進捗バーが出現します">
+            <input type="number" id="targetReviews" min="1" max="100000" placeholder="目標値（数値）を設定すると進捗バーが出現します">
           </div>
         </div>
         
@@ -1762,13 +1762,14 @@
           setTimeout(() => saveBtn.classList.remove('animate-wiggle'), 800);
         }
 
+        const targetInput = document.getElementById('targetReviews');
         const data = {
           amazonUrl: document.getElementById('amazonUrl').value.trim(),
           title: document.getElementById('title').value.trim(),
           author: document.getElementById('author').value.trim(),
           imageUrl: document.getElementById('imageUrl').value.trim(),
           reviewCount: parseInt(document.getElementById('reviewCount').value) || 0,
-          targetReviews: parseInt(document.getElementById('targetReviews').value) || 0,
+          targetReviews: Math.trunc(targetInput.valueAsNumber) || 0,
           savedAt: new Date().toISOString()
         };
 
@@ -1781,6 +1782,13 @@
         }
 
         // 目標レビュー数は任意。未入力や0以下は保存し、進捗表示では非表示にします。
+        if (targetInput.validity.rangeOverflow) {
+          this.animateInputError('targetReviews');
+          this.toast.error('目標レビュー数は10万件以下で入力してください', {
+            title: '入力エラー'
+          });
+          return;
+        }
 
         if (this.storage.save(data)) {
           this.animateSuccessFlash();
