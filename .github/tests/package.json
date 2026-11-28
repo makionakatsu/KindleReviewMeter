@@ -1,0 +1,11 @@
+{
+  "name": "kindle-meter-ui-tests",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "node --test review-goal.test.cjs"
+  },
+  "devDependencies": {
+    "jsdom": "26.1.0"
+  }
+}
