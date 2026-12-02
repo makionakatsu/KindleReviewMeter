@@ -1045,7 +1045,7 @@
         </div>
         
         <div class="btn-group">
-          <button class="btn primary" onclick="app.saveData()">💾 保存</button>
+          <button id="save-settings" class="btn primary" onclick="app.saveData()">💾 保存</button>
           <button class="btn secondary" onclick="app.clearData()">🗑️ クリア</button>
           <button class="btn primary" onclick="app.shareToX()">🐦 Xで共有</button>
         </div>
@@ -1397,6 +1397,16 @@
           tab.addEventListener('click', (e) => {
             this.switchTab(e.target.dataset.tab);
           });
+        });
+
+        const saveButton = document.getElementById('save-settings');
+        document.addEventListener('keydown', (event) => {
+          if (this.currentTab !== 'settings' || event.defaultPrevented ||
+              event.isComposing || !event.ctrlKey || event.altKey ||
+              event.metaKey || event.shiftKey || event.key.toLowerCase() !== 's') return;
+
+          event.preventDefault();
+          if (!event.repeat) saveButton.click();
         });
       }
 
